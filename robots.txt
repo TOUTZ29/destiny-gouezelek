@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://destinygouezelek.com/sitemap.xml
