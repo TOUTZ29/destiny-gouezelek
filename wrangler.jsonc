@@ -1,0 +1,9 @@
+// Publication sur Cloudflare (Worker avec fichiers statiques).
+// Le site est servi depuis la racine du dépôt ; .assetsignore écarte le code source, les tests et les outils.
+// La rubrique "previews" permet les adresses d'aperçu pour les branches autres que main.
+{
+  "name": "destiny-gouezelek",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "." },
+  "previews": {}
+}
