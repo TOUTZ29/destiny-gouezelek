@@ -4,6 +4,7 @@ var SUP_CFG={don:'https://ko-fi.com/destinygouezelek',pack:'https://ko-fi.com/s/
 /* Empreintes des codes valides (le code lui-même n'apparaît pas dans le jeu). */
 const SUP_HASH=['t8tq32.17nbhdd'];
 const SUPK='dg_supporter';
+const SUP_CGV='https://destinygouezelek.com/cgv.html';
 function supHash(c){return hashStr(c).toString(36)+'.'+hashStr('dg|'+c+'|gw').toString(36);}
 function supNorm(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(KALON)(\w{4})(\w{4})$/,'$1-$2-$3');}
 function isSup(){try{return localStorage.getItem(SUPK)==='1';}catch(e){return false;}}
@@ -35,6 +36,7 @@ function supportScreen(){const sv=S;S=null;const sup=isSup();
  ${sup?'':`<div class="card"><h3>💚 Pack Supporter${SUP_CFG.prix?' · '+SUP_CFG.prix:''}</h3><p class="mut">Que de la décoration : aucun avantage dans le jeu, promis.</p>
   <div class="kv"><span>💚 Cadre Supporter</span><b>liseré vert et or</b></div><div class="kv"><span>🎨 Thème Kalon</span><b>émeraude et or</b></div><div class="kv"><span>🏅 Badge</span><b>Supporter</b></div>
   ${SUP_CFG.pack?supLink(SUP_CFG.pack,'Obtenir le Pack Supporter'):'<p class="mut"><i>Bientôt disponible.</i></p>'}
+  ${SUP_CFG.pack?`<p class="mut" style="font-size:12px;margin-top:6px">Le code est livré tout de suite après le paiement : en achetant, tu demandes cette livraison immédiate et tu renonces au droit de rétractation. <a href="${SUP_CGV}" target="_blank" rel="noopener" style="color:var(--acc)">Conditions de vente</a></p>`:''}
   <p class="mut" style="margin-top:10px">Après l'achat, tu reçois un code à saisir ici :</p>
   <input id="supcode" placeholder="KALON-XXXX-XXXX" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:600 16px monospace;text-transform:uppercase">
   <button class="btn sec" onclick="supTry()">Activer mon pack</button><p id="supmsg" class="mut"></p></div>`}
