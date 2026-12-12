@@ -3364,9 +3364,146 @@ for(let i=0;i<BRW.length;i++)BRW[i]=Math.round(BRW[i]*1.5/5)*5;
  ['croke','🏟️','Jour de finale','Disputer une finale à Croke Park',s=>s.origin==='irl'&&!!s.flags.bigFinal,1,0]
 ].forEach(b=>{if(!BADGES.find(x=>x[0]===b[0]))BADGES.push(b);});
 
+// ---- v15 : soutenir le jeu (don + Pack Supporter cosmétique) ----
+/* Liens à renseigner : laisse vide pour masquer le bouton correspondant. */
+var SUP_CFG={don:'https://ko-fi.com/destinygouezelek',pack:'https://ko-fi.com/s/d2c92f11e0',prix:'3 €'};
+/* Empreintes des codes valides (le code lui-même n'apparaît pas dans le jeu). */
+const SUP_HASH=['t8tq32.17nbhdd'];
+const SUPK='dg_supporter';
+function supHash(c){return hashStr(c).toString(36)+'.'+hashStr('dg|'+c+'|gw').toString(36);}
+function supNorm(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(KALON)(\w{4})(\w{4})$/,'$1-$2-$3');}
+function isSup(){try{return localStorage.getItem(SUPK)==='1';}catch(e){return false;}}
+const SUP_FRAME={k:'sup',e:'💚',n:'Cadre Supporter',d:'Liseré vert et or, cœur brodé et ruban « Supporter ». Merci !',p:0};
+const SUP_THEME={k:'sup',e:'💚',n:'Kalon (Supporter)',d:'Vert émeraude et or, comme un soir de finale. Merci !',p:0};
+function supApply(){if(!isSup())return;if(!FRAMES.find(f=>f.k==='sup'))FRAMES.push(SUP_FRAME);if(!THEMES.find(t=>t.k==='sup'))THEMES.push(SUP_THEME);
+ const m=meta();let ch=false;if(!m.owned.includes('sup')){m.owned.push('sup');ch=true;}if(ch)saveMeta(m);}
+{const _sh15=shopScreen;shopScreen=function(){supApply();_sh15.apply(this,arguments);document.querySelectorAll('#app .card').forEach(c=>{if(/Supporter\)|Cadre Supporter/.test(c.textContent)){const p=c.querySelector('.pill');if(p)p.textContent='💚 Pack';}});};}
+function supUnlock(code){const c=supNorm(code);if(!SUP_HASH.includes(supHash(c)))return false;try{localStorage.setItem(SUPK,'1');}catch(e){}supApply();
+ const m=meta();if(!m.badges.includes('supporter')){m.badges.push('supporter');saveMeta(m);}return true;}
+if(!BADGES.find(b=>b[0]==='supporter'))BADGES.push(['supporter','💚','Supporter','Soutenir le jeu avec le Pack Supporter',s=>isSup(),1,1]);
+supApply();
+
+(function(){const st=document.createElement('style');st.textContent=`
+.ccard.fr-sup{border:3px solid transparent;background-clip:padding-box;position:relative;box-shadow:0 0 0 3px #f2c14e,0 0 0 6px #0f6b3e,0 10px 30px rgba(15,107,62,.45)}
+.ccard.fr-sup::before{content:'💚';position:absolute;top:10px;right:12px;font-size:20px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.ccard.fr-sup::after{content:'SUPPORTER';position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#0f6b3e,#1f8f55);color:#f2c14e;font:700 11px/1 Oswald,Impact,sans-serif;letter-spacing:3px;padding:5px 14px;border-radius:20px;border:1.5px solid #f2c14e}
+body.th-sup{background:radial-gradient(circle at 50% -10%,#1c6b45,#0a2a1b 55%,#06170f) fixed;--acc:#f2c14e}
+body.th-sup .card{background:rgba(10,42,27,.82);border-color:rgba(242,193,78,.25)}
+body.th-sup .btn:not(.sec){background:linear-gradient(180deg,#f2c14e,#d9a530);color:#1b1a19}
+.sup-heart{display:inline-block;animation:supb 1.6s ease-in-out infinite}@keyframes supb{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}`;document.head.appendChild(st);})();
+
+function supLink(url,label,cls){return url?`<a class="btn ${cls||''}" href="${url}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">${label}</a>`:'';}
+function supportScreen(){const sv=S;S=null;const sup=isSup();
+ show(`<div class="row"><h2>💚 Soutenir le jeu</h2><button class="btn small sec" onclick="home()">← Retour</button></div>
+ ${sup?`<div class="card" style="border:1px solid #f2c14e;text-align:center"><div style="font-size:40px" class="sup-heart">💚</div><h3>Trugarez vras !</h3><p>Ton Pack Supporter est actif. Le cadre et le thème t'attendent dans la boutique.</p><button class="btn" onclick="shopScreen()">🛒 Aller à la boutique</button></div>`:''}
+ <div class="card"><p>Destiny Gouezelek est gratuit, sans publicité, fait par des passionné·e·s de foot gaélique. Un petit coup de pouce aide à payer le site et à continuer d'ajouter des histoires.</p></div>
+ ${SUP_CFG.don?`<div class="card"><h3>☕ Offrir un café</h3><p class="mut">Le montant que tu veux, une seule fois. Rien à débloquer : juste un grand merci.</p>${supLink(SUP_CFG.don,'☕ Faire un don')}</div>`:''}
+ ${sup?'':`<div class="card"><h3>💚 Pack Supporter${SUP_CFG.prix?' · '+SUP_CFG.prix:''}</h3><p class="mut">Que de la décoration : aucun avantage dans le jeu, promis.</p>
+  <div class="kv"><span>💚 Cadre Supporter</span><b>liseré vert et or</b></div><div class="kv"><span>🎨 Thème Kalon</span><b>émeraude et or</b></div><div class="kv"><span>🏅 Badge</span><b>Supporter</b></div>
+  ${SUP_CFG.pack?supLink(SUP_CFG.pack,'Obtenir le Pack Supporter'):'<p class="mut"><i>Bientôt disponible.</i></p>'}
+  <p class="mut" style="margin-top:10px">Après l'achat, tu reçois un code à saisir ici :</p>
+  <input id="supcode" placeholder="KALON-XXXX-XXXX" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:600 16px monospace;text-transform:uppercase">
+  <button class="btn sec" onclick="supTry()">Activer mon pack</button><p id="supmsg" class="mut"></p></div>`}
+ <p class="mut" style="text-align:center;font-size:12px">Les paiements sont gérés par un service externe : le jeu ne voit jamais tes coordonnées bancaires.</p>`);S=sv;}
+function supTry(){const v=document.getElementById('supcode').value;const msg=document.getElementById('supmsg');
+ if(supUnlock(v)){msg.textContent='';if(typeof celebrate==='function'){try{celebrate(['💚 Pack Supporter activé !','Trugarez vras !']);}catch(e){}}supportScreen();}
+ else msg.textContent='❌ Ce code ne fonctionne pas. Vérifie les tirets et les lettres.';}
+
+/* accueil : lien discret à côté des crédits */
+{const _ho15=home;home=function(){_ho15.apply(this,arguments);const cb=document.getElementById('credBtn');
+ if(cb&&!document.getElementById('supBtn'))cb.insertAdjacentHTML('beforebegin',`<a id="supBtn" href="#" onclick="supportScreen();return false" style="color:inherit;opacity:.85;font-size:13px">${isSup()?'💚 Supporter':'💚 Soutenir le jeu'}</a> · `);};}
+/* fin de carrière : petit encart, une carrière sur deux seulement, jamais pour les supporters */
+{const _re15=renderEnd;renderEnd=function(){_re15.apply(this,arguments);try{if(isSup()||endTab!=='car'||!(SUP_CFG.don||SUP_CFG.pack))return;const m=meta();if((m.careers||0)%2)return;
+ const app=document.getElementById('app');if(app.querySelector('#supEnd'))return;
+ app.insertAdjacentHTML('beforeend',`<div id="supEnd" class="card" style="text-align:center;border:1px dashed rgba(242,193,78,.5)"><p style="margin:0 0 8px">Tu as aimé cette carrière ? Le jeu est gratuit et sans pub.</p><button class="btn small sec" onclick="supportScreen()">💚 Soutenir Destiny Gouezelek</button></div>`);}catch(e){}};}
+/* réglages : accès au pack */
+{const _st15=settingsScreen;settingsScreen=function(){_st15.apply(this,arguments);const c=document.querySelector('#app .card');
+ if(c)c.insertAdjacentHTML('afterend',`<div class="card"><h3>💚 Pack Supporter</h3><p class="mut">${isSup()?'Actif. Trugarez vras !':'Tu as un code ? Active-le ici.'}</p><button class="btn sec" onclick="supportScreen()">${isSup()?'Voir':'Entrer un code ou soutenir le jeu'}</button></div>`);};}
+/* après une synchronisation ou un import, réappliquer le pack */
+{const _ic15=importCode;importCode=function(c){const r=_ic15(c);supApply();return r;};}
+
+// ---- v16 : défier un ami (même départ, mêmes situations, deux trajectoires) ----
+let CHAL=null;            // défi en cours de lecture ou de jeu
+const CH_KEY='dg_chal';   // défi relevé en cours (survit à un rechargement)
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64d(t){t=String(t||'').trim().replace(/^.*[#?&]defi=/,'').replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))));}
+function chSeed(){return (Math.random()*2147483647)|0;}
+function applyPerkList(list){(list||[]).forEach(k=>{if(k==='scouted')S.rep+=15;if(k==='gift')S.tec+=4;if(k==='gem'){S.potentiel=clamp(S.potentiel+6,0,99);for(const a in S.potA)S.potA[a]=clamp(S.potA[a]+6,0,99);}if(k==='leader')S.traits.push('capitaine');if(k==='titanium')S.traits.push('incassable');if(k==='vision')S.traits.push('precoce');if(k==='chouchen')S.traits.push('eternel');});S.perks=(list||[]).slice();}
+
+/* chaque carrière garde sa graine et son profil de départ, pour pouvoir être rejouée par un ami */
+{const _cc16=createCareer;createCareer=function(){
+ const play=CHAL&&CHAL.play;const seed=play?CHAL.s:chSeed();R=mulberry(seed);
+ const d0={gender:draft.gender,mode:draft.mode,team:draft.team,pos:draft.pos,ado:draft.ado,mentor:draft.mentor,job:draft.job,dream:draft.dream};
+ if(play){const keep=daily;daily=true;draft._rr=1;try{_cc16();}finally{daily=keep;}
+  S.daily=false;delete S.dobj;applyPerkList(CHAL.p);S.hard=!!CHAL.h;recalc();S.lastOvr=S.niveau;
+  if(S.hard){EV_SHIFT=-0.13;TRIDE.ne=0.25;}else{EV_SHIFT=-0.06;TRIDE.ne=0.17;}
+  S.chal={from:CHAL.r,code:CHAL.code};try{localStorage.setItem(CH_KEY,CHAL.code);}catch(e){}
+  const pill=document.querySelector('#app .card');if(pill)pill.insertAdjacentHTML('afterbegin',`<p class="pill" style="margin:0 0 8px">⚔️ Défi de ${esc(CHAL.r.n)} : même départ, à toi d'écrire la suite</p>`);
+ }else _cc16();
+ if(S){S.cseed=seed;S.d0=d0;}};}
+/* la saison 1 repart d'une graine dérivée : les mêmes choix donnent les mêmes situations, quels que soient les contrats tirés */
+{const _ss16=startSeason;startSeason=function(){if(S&&S.cseed!=null&&!S.flags.cseeded){R=mulberry((S.cseed^0x5bd1e995)>>>0);S.flags.cseeded=1;}return _ss16.apply(this,arguments);};}
+
+function chResult(){const h=S.hist.map(x=>Math.round(x.o));const pal=palmares().filter(x=>x[0]>0);
+ return {n:S.name,g:S.gender,sc:S.final.sc,ti:S.final.ti,rc:rarity(S.final.sc)[1],pk:Math.round(Math.max(S.niveau,...h)),se:S.log.length,
+  ap:S.st.clApps+S.st.cApps,pt:(S.st.clG+S.st.cG+S.st.selG)*3+S.st.clP+S.st.cP+S.st.selP,ca:S.bz.caps||S.countyYears||0,tt:pal.reduce((a,x)=>a+x[0],0),
+  pl:pal.slice(0,3).map(x=>x[0]+'× '+x[1]),h,ho:S.holo?1:0};}
+function chMake(){return {v:1,s:S.cseed,d:S.d0,p:S.perks||[],h:S.hard?1:0,r:chResult()};}
+function chLink(code){const base=/^https?:/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host)?location.origin+location.pathname:'https://destinygouezelek.com/';return base+'#defi='+code;}
+
+/* ---------- écrans ---------- */
+const CH_ROWS=[['sc','Score héritage'],['pk','Niveau au sommet'],['tt','Titres'],['ca','Sélections / saisons inter-comtés'],['ap','Matchs joués'],['pt','Points marqués'],['se','Saisons']];
+function chChart(a,b){const W=320,H=120,all=[...a.h,...b.h];if(all.length<2)return '';const mn=Math.min(...all)-2,mx=Math.max(...all)+2,n=Math.max(a.h.length,b.h.length);
+ const pts=h=>h.map((o,i)=>`${(i/(n-1)*W).toFixed(1)},${(H-(o-mn)/(mx-mn)*H).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H+4}" style="width:100%;height:auto"><polyline points="${pts(a.h)}" fill="none" stroke="#f2c14e" stroke-width="2.5"/><polyline points="${pts(b.h)}" fill="none" stroke="#6cc3ee" stroke-width="2.5" stroke-dasharray="6 4"/></svg>
+ <p class="mut" style="font-size:12px;margin:2px 0 0"><span style="color:#f2c14e">━ ${esc(a.n)}</span> &nbsp; <span style="color:#6cc3ee">┅ ${esc(b.n)}</span> · niveau saison après saison</p>`;}
+function chCompareHTML(me,fr){const win=me.sc>fr.sc?1:me.sc<fr.sc?-1:0;
+ const cell=(v,o)=>`<b style="${v>o?'color:var(--acc)':''}">${v}</b>`;
+ return `<div class="card" style="border:1px solid var(--acc)"><h3>⚔️ ${esc(me.n)} contre ${esc(fr.n)}</h3>
+ <p style="font-size:18px;margin:4px 0 12px">${win>0?`🏆 <b>${esc(me.n)}</b> l'emporte !`:win<0?`🏆 <b>${esc(fr.n)}</b> l'emporte !`:'🤝 Égalité parfaite. Rejouez la belle !'}</p>
+ <div class="kv" style="font-size:13px"><span></span><span><b>${esc(me.n)}</b> · <b>${esc(fr.n)}</b></span></div>
+ ${CH_ROWS.map(([k,l])=>`<div class="kv"><span>${l}</span><span>${cell(me[k],fr[k])} · ${cell(fr[k],me[k])}</span></div>`).join('')}
+ <div class="kv"><span>Rareté</span><span>${rarity(me.sc)[0]} · ${rarity(fr.sc)[0]}</span></div>
+ <div style="margin-top:10px">${chChart(me,fr)}</div>
+ <p class="mut" style="margin-top:8px"><b>${esc(me.n)}</b> : ${esc(me.ti)}${me.pl.length?' · '+esc(me.pl.join(', ')):''}<br><b>${esc(fr.n)}</b> : ${esc(fr.ti)}${fr.pl.length?' · '+esc(fr.pl.join(', ')):''}</p></div>`;}
+function chShareHTML(code,label,txt){const link=chLink(code);return `<input id="chlink" readonly value="${esc(link)}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:12px monospace">
+ <div class="grid2"><button class="btn" onclick="chShare(${esc(JSON.stringify(txt))})">📤 ${label}</button><button class="btn sec" onclick="chCopy()">📋 Copier le lien</button></div><p id="chmsg" class="mut"></p>`;}
+function chCopy(){const t=document.getElementById('chlink');const m=document.getElementById('chmsg');const ok=()=>m.textContent='✅ Lien copié. Colle-le dans un message à ton ami·e.';
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();try{document.execCommand('copy');ok();}catch(e){m.textContent='Sélectionne le lien et copie-le.';}});else{t.select();try{document.execCommand('copy');ok();}catch(e){}}}
+function chShare(txt){const url=document.getElementById('chlink').value;if(navigator.share){navigator.share({title:'Destiny Gouezelek',text:txt,url}).catch(()=>{});}else chCopy();}
+
+/* fin de carrière : proposer le défi, ou montrer le duel si c'était un défi relevé */
+{const _re16=renderEnd;renderEnd=function(){_re16.apply(this,arguments);try{if(!S||!S.final||S.daily||endTab!=='car'||S.cseed==null)return;const app=document.getElementById('app');if(app.querySelector('#chEnd'))return;
+ const me=chResult();let html='';
+ if(S.chal&&S.chal.from){const fr=S.chal.from;const back=b64e({...b64d(S.chal.code),r2:me});
+  html=chCompareHTML(me,fr)+`<div class="card"><h3>📨 Envoyer ta réponse à ${esc(fr.n)}</h3><p class="mut">${esc(fr.n)} verra le duel complet en ouvrant ce lien.</p>${chShareHTML(back,'Envoyer ma réponse',`J'ai relevé ton défi sur Destiny Gouezelek : ${me.sc} points contre ${fr.sc}. Regarde le duel !`)}</div>`;
+  try{localStorage.removeItem(CH_KEY);}catch(e){}}
+ else{const code=b64e(chMake());html=`<div class="card"><h3>⚔️ Défier un ami</h3><p class="mut">Ton ami·e démarre avec exactement le même profil, les mêmes stats et les mêmes premières situations. À chaque choix différent, vos destins se séparent. À la fin, vous comparez vos deux trajectoires.</p>${chShareHTML(code,'Envoyer le défi',`Je te défie sur Destiny Gouezelek ! Même départ que moi, ${me.sc} points à battre. Fais mieux 😏`)}</div>`;}
+ app.insertAdjacentHTML('beforeend',`<div id="chEnd">${html}</div>`);}catch(e){}};}
+
+/* réception d'un défi ou d'une réponse */
+function chOpen(code){let o;try{o=b64d(code);}catch(e){return false;}if(!o||o.v!==1||!o.r||o.s==null||!o.d)return false;CHAL={...o,code:typeof code==='string'?String(code).replace(/^.*[#?&]defi=/,'').trim():b64e(o)};
+ const sv=S;S=null;
+ if(o.r2){show(`<div class="row"><h2>⚔️ Résultat du défi</h2><button class="btn small sec" onclick="CHAL=null;home()">← Accueil</button></div>${chCompareHTML(o.r,o.r2)}
+  <button class="btn" onclick="CHAL.play=1;chStart()">🔁 Rejouer ce même départ</button>`);S=sv;return true;}
+ const r=o.r,d=o.d;const team=d.mode==='irl'?(CTY(d.team)||{n:d.team}).n:d.team;const pos=(POS.find(x=>x.k===d.pos)||{}).n||'';
+ show(`<div class="card" style="text-align:center;border:1px solid var(--acc)"><div style="font-size:44px">⚔️</div><h2 style="margin:4px 0">${esc(r.n)} te défie !</h2>
+ <p>Même départ que ${r.g==='f'?'elle':'lui'} : ${d.gender==='f'?'joueuse':'joueur'} · ${esc(pos)} · ${esc(team)}${o.p&&o.p.length?' · '+o.p.length+' atout(s)':''}${o.h?' · 🔥 Mode Légende':''}.</p>
+ <div class="kpis"><div class="kpi"><b>${r.sc}</b><span>Score à battre</span></div><div class="kpi"><b>${r.pk}</b><span>Niveau max</span></div><div class="kpi"><b>${r.tt}</b><span>Titres</span></div></div>
+ <p class="mut">${esc(r.ti)}</p><button class="btn" onclick="CHAL.play=1;chStart()">Relever le défi</button><button class="btn small sec" onclick="CHAL=null;home()">Plus tard</button></div>`);S=sv;return true;}
+function chStart(){if(!CHAL)return home();if(typeof runAsk==='function'&&!runAsk('chStart','Si tu relèves ce défi'))return;S=null;daily=false;draft={...CHAL.d,_rr:1};stepIdx=STEPS.length;nameScreen();}
+function chPaste(){const sv=S;S=null;show(`<div class="row"><h2>⚔️ Relever un défi</h2><button class="btn small sec" onclick="home()">← Retour</button></div>
+ <div class="card"><p class="mut">Colle ici le lien (ou le code) reçu de ton ami·e.</p><textarea id="chin" style="width:100%;height:90px;box-sizing:border-box;font:12px monospace;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px"></textarea>
+ <button class="btn" onclick="if(!chOpen(document.getElementById('chin').value))document.getElementById('chpm').textContent='❌ Ce lien ne ressemble pas à un défi valide.'">Ouvrir le défi</button><p id="chpm" class="mut"></p></div>`);S=sv;}
+{const _ho16=home;home=function(){_ho16.apply(this,arguments);const cb=document.getElementById('credBtn');if(cb&&!document.getElementById('chBtn'))cb.insertAdjacentHTML('beforebegin',`<a id="chBtn" href="#" onclick="chPaste();return false" style="color:inherit;opacity:.85;font-size:13px">⚔️ Relever un défi</a> · `);};}
+/* un nouveau départ normal annule le défi en attente */
+{const _nc16=newCareer;newCareer=function(){CHAL=null;return _nc16.apply(this,arguments);};}
+{const _sd16=startDaily;startDaily=function(){CHAL=null;return _sd16.apply(this,arguments);};}
+/* ouverture par lien : https://…/#defi=… */
+(function(){try{const h=location.hash||'';if(/defi=/.test(h)){const c=h.replace(/^.*defi=/,'');history.replaceState&&history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(!chOpen(c))home();},0);}}catch(e){}})();
+
 home();
 </script>
-<script src="supporter.js"></script>
 <script src="cloud.js"></script>
 <script>if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
