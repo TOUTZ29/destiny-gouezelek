@@ -1,7 +1,0 @@
-// Publication sur Cloudflare (Workers, fichiers statiques). Le site est servi depuis la racine du dépôt ;
-// .assetsignore écarte le code source, les tests et les outils.
-{
-  "name": "destiny-gouezelek",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
-}
