@@ -1,0 +1,11 @@
+{
+  "name": "destiny-gouezelek",
+  "private": true,
+  "description": "Destiny Gouezelek : jeu de carrière de football gaélique",
+  "scripts": {
+    "test": "cd .. && python3 build.py && node tests/run.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

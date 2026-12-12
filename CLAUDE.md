@@ -5,7 +5,7 @@ Ces règles valent pour toute personne (ou IA) qui modifie le jeu.
 ## Code
 - Ne jamais modifier `index.html` à la main : il est généré par `python3 build.py --web` à partir de `src/`.
 - Tout le hasard du jeu passe par `R()` (et `ri`, `rf`, `pick`, `chance`, `shuffle`). **Jamais `Math.random` dans la logique de jeu** : les défis entre amis reposent sur une graine qui doit rejouer exactement la même carrière.
-- Lancer `npm test` avant chaque commit. Ajouter un test quand on ajoute une mécanique.
+- Lancer `npm test` (dans `tests/`) avant chaque commit. Ne pas mettre de `package.json` à la racine : Cloudflare tenterait de construire le site. Ajouter un test quand on ajoute une mécanique.
 - Changement du format de sauvegarde : augmenter `SAVE_V` et écrire une migration (voir `440-sauvegardes-versionnees.js`). Ne jamais faire perdre sa progression à un joueur.
 
 ## Écriture et game design
