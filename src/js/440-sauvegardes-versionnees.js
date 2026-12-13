@@ -1,5 +1,5 @@
 // ---- Sauvegardes versionnées : chaque format a un numéro, et les anciennes sauvegardes sont converties automatiquement ----
-const GAME_VERSION='1.0.0-beta.1';
+const GAME_VERSION='1.0.0-beta.2';
 const SAVE_V=1;            // format actuel des sauvegardes (à augmenter à chaque changement de format, avec une migration)
 const SAVE_VK='dg_save_v';
 /* Chaque migration fait passer les données du format n au format n+1. Elle ne doit jamais rien effacer d'utile. */
