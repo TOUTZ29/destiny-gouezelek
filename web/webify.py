@@ -28,7 +28,7 @@ HEAD_SITE = f'''<meta name="description" content="{DESC}">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">'''
-SCRIPTS_SITE = ('<script src="cloud.js"></script>\n'
+SCRIPTS_SITE = ('<script src="cloud.js"></script>\n<script src="classement.js"></script>\n'
                 "<script>if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:')"
                 "addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>\n")
 

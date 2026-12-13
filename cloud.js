@@ -83,7 +83,7 @@ const _sm=saveMeta;saveMeta=function(){const r=_sm.apply(this,arguments);schedul
 const _rs=runSave;runSave=function(){const r=_rs.apply(this,arguments);schedule();return r;};
 const _fi=finish;finish=function(){const r=_fi.apply(this,arguments);schedule();return r;};
 
-window.DGCloud={login,logout,wipe,
+window.DGCloud={login,logout,wipe,user:()=>user,
   syncNow:()=>{state='sync';refresh();firstSync();},
   keepLocal:async()=>{state='sync';try{await cloudPut();}catch(e){state='err';err=e.message;}home();},
   keepCloud:()=>{const c=DGCloud._c;if(c){importCode(c.data);ls.set(LAST,String(c.updated));ls.set(HASH,hash(c.data));state='ok';}home();},
