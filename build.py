@@ -27,3 +27,12 @@ if __name__ == '__main__':
         from webify import webify
         open(P('index.html'), 'w', encoding='utf-8').write(webify(html))
         print('index.html (site) mis à jour')
+        # Le cache hors ligne change de nom à chaque nouvelle version des fichiers du site : les joueurs reçoivent la mise à jour.
+        import hashlib, re
+        h = hashlib.sha256()
+        for f in ['index.html', 'cloud.js', 'classement.js', 'fonts.css', 'manifest.webmanifest']:
+            h.update(open(P(f), 'rb').read())
+        sw = open(P('sw.js'), encoding='utf-8').read()
+        sw = re.sub(r"const CACHE='[^']*';", "const CACHE='gouezelek-" + h.hexdigest()[:10] + "';", sw)
+        open(P('sw.js'), 'w', encoding='utf-8').write(sw)
+        print('sw.js : cache', h.hexdigest()[:10])

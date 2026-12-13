@@ -14,3 +14,9 @@
 
 /icons/*
   Cache-Control: public, max-age=604800
+
+/cloud.js
+  Cache-Control: no-cache
+
+/classement.js
+  Cache-Control: no-cache
