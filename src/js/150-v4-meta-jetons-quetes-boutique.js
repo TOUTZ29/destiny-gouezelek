@@ -29,7 +29,7 @@ function home(){
  ${q.list.map(id=>{const Q=QUESTS.find(x=>x.id===id);return `<div class="kv"><span>${Q.e} <b>${Q.n}</b> <span class="mut">· ${Q.d}</span></span><b>${q.done.includes(id)?'✅':'+'+RW[Q.lvl]}</b></div>`;}).join('')}</div>
  <div class="grid2"><button class="btn sec" onclick="shopScreen()">🛒 Boutique</button><button class="btn sec" onclick="badgesScreen()">🏅 Badges (${m.badges.length}/${BADGES.length})</button></div>
  <button class="btn sec" onclick="pantheon()">🏛️ Panthéon (${pan.length})</button>
- <div class="foot">Prototype · jeu de fiction · niveaux bretons inspirés de gaelicbreizh.bzh · sauvegarde dans ce navigateur</div>`);
+ <div class="foot">Version bêta · jeu de fiction · niveaux bretons inspirés de gaelicbreizh.bzh · sauvegarde dans ce navigateur</div>`);
 }
 function questsScreen(){
  const m=meta();const q=todayQuests(m);const w=weekly();
