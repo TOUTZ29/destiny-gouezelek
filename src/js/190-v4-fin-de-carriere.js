@@ -10,7 +10,7 @@ function finish(){
   LEGEND.forEach(L=>{if(!m.ldone.includes(L.id)&&L.ok(S)){m.ldone.push(L.id);m.tokens+=L.rw;newly.push([L,L.rw]);}});
   const tk=todayKey();if(m.streak.last!==tk){const y=new Date(Date.now()-864e5);const yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');m.streak.n=m.streak.last===yk?m.streak.n+1:1;m.streak.last=tk;m.streak.best=Math.max(m.streak.best,m.streak.n);const ms={3:10,7:25,14:50}[m.streak.n];if(ms){m.tokens+=ms;newly.push([{e:'🔥',n:`Série de ${m.streak.n} jours`},ms]);}}
   BADGES.forEach(b=>{if(!m.badges.includes(b[0])&&b[4](S)){m.badges.push(b[0]);newB.push(b);}});
-  let stars=null,val=null;if(S.daily){const o=DOBJ.find(x=>x.n===S.dobj)||DOBJ[0];val=o.v();stars=o.t.filter(t=>val>=t).length;m.daily[tk]=Math.max(m.daily[tk]||0,stars);}
+  let stars=null,val=null;if(S.daily){const o=DOBJ.find(x=>x.n===S.dobj)||DOBJ[0];val=o.v();stars=objT(o,S.mode).filter(t=>val>=t).length;m.daily[tk]=Math.max(m.daily[tk]||0,stars);}
   saveMeta(m);S.metaRes={newly,newB,stars,val,tokens:m.tokens};
  }
  endTab='car';renderEnd();

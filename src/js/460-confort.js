@@ -52,6 +52,7 @@ const NEWSK='dg_news';
 const CHANGELOG=[
  {v:'1.0.0-beta.2',d:'décembre 2026',items:[
   '🏆 Classements : le défi du jour, et les meilleures carrières du jour, de la semaine et du mois.',
+  '🎯 Défi du jour : paliers d\'étoiles recalés (3 étoiles, c\'est désormais un vrai exploit), adaptés au côté Bretagne ou Irlande.',
   '☁️ Connexion Google réparée sur Brave, Safari et les navigateurs qui bloquent les cookies tiers.']},
  {v:'1.0.0-beta.1',d:'décembre 2026',items:[
   '🧵 Fils rouges : sept histoires en trois épisodes qui reviennent au fil de ta carrière.',

@@ -1137,7 +1137,9 @@ const UPGR=[{k:'slot3',e:'🎰',n:'Troisième emplacement',d:'Un troisième atou
 const FRAMES=[{k:'une',e:'📰',n:'La Une du lundi',d:'Double filet de une, coins tramés, bandeau édition spéciale.',p:300},{k:'vignette',e:'🃏',n:'Vignette d\'album 94',d:'Bordure turquoise, numéro 94 et un coin qui se décolle.',p:500},{k:'rouge',e:'🟥',n:'Carton rouge',d:'Liseré d\'arbitre, deux cartons dans le coin. Assume.',p:500},{k:'gwenn',e:'🏁',n:'Gwenn ha du',d:'Bandes noires et blanches, hermines dans les coins.',p:600},{k:'or',e:'🥇',n:'Or massif',d:'Bandeau doré biseauté. Pour les légendes.',p:800}];
 const THEMES=[{k:'nov',e:'🌧️',n:'Terrain lourd de novembre',d:'Un vert profond et humide, ambiance match de coupe à 20h45.',p:500},{k:'night',e:'🌃',n:'Nuit européenne',d:'Tout le jeu en bleu nuit de soirée européenne.',p:600},{k:'gazette',e:'🗞️',n:'La Gazette du lundi',d:'Papier journal et encre qui bave.',p:600},{k:'breizh',e:'🏴',n:'Gwenn ha du',d:'Noir et blanc, comme le drapeau.',p:600}];
 const BADGES=[['first','🎬','Première carrière','Terminer une carrière',s=>true],['sam','🏆','Croke Park','Gagner la Sam Maguire / Brendan Martin Cup',s=>s.tr.sam>0],['euro','⭐','Champion·ne d\'Europe','Gagner l\'Euro avec la Bretagne',s=>s.tr.euroSel>0],['wg','🌍','Champion·ne du monde','Gagner les World Games',s=>s.tr.world>0],['caps50','🎖️','50 sélections','50 sélections avec la Bretagne',s=>s.bz.caps>=50],['bzcap','©️','Capitaine de Bretagne','Porter le brassard de la Bretagne',s=>!!s.bz.captain],['poy','🥇','Meilleur·e de Bretagne','Être élu·e joueur·se breton·ne de l\'année',s=>s.aw.poy>0],['allstar','✨','All-Star','Être All-Star',s=>s.aw.allstar>0],['top','👟','Soulier d\'or','Meilleur·e marqueur·se d\'un championnat',s=>s.aw.topScorer>0],['derby','🔥','Roi·Reine du derby','Gagner 10 derbys',s=>s.derby.tw>=10],['afl','🦘','Kangourou','Jouer en AFL / AFLW',s=>s.afl.games>0],['london','💂','London calling','Jouer pour London',s=>!!s.flags.london],['paris','🗼','Exil parisien','Jouer à Paris',s=>s.log.some(l=>l.team==='Club parisien')],['menez','⛰️','Monts d\'Arrée','Jouer pour C\'hwibu Menez Are',s=>!!s.flags.menez],['legend','👑','Légende','Score héritage ≥ 1200',s=>s.final&&s.final.sc>=1200],['jambon','🍖','Le jambon','Finir une carrière sans aucun trophée',s=>palmares().length===0],['holo','💎','Holo','Obtenir une carte holo',s=>!!s.holo]];
-const DOBJ=[{n:'Score héritage',v:()=>S.final.sc,t:[500,800,1100]},{n:'Matchs en club',v:()=>S.st.clApps,t:[150,220,280]},{n:'Points en club (un but = 3)',v:()=>S.st.clG*3+S.st.clP,t:[200,350,500]},{n:'Sélections avec la Bretagne',bzh:1,v:()=>S.bz.caps,t:[15,30,45]},{n:'Saisons en inter-comtés',irl:1,v:()=>S.countyYears,t:[5,9,12]}];
+// Paliers des objectifs du défi du jour, par côté (mesurés sur 240 carrières, déc. 2026) : environ 3 joueurs sur 4 pour ⭐, 1 sur 3 pour ⭐⭐, 1 sur 10 pour ⭐⭐⭐.
+const DOBJ=[{n:'Score héritage',v:()=>S.final.sc,t:[500,1500,3300]},{n:'Matchs en club',v:()=>S.st.clApps,t:{bzh:[250,300,340],irl:[200,250,310]}},{n:'Points en club (un but = 3)',v:()=>S.st.clG*3+S.st.clP,t:{bzh:[100,600,1400],irl:[80,500,1100]}},{n:'Sélections avec la Bretagne',bzh:1,v:()=>S.bz.caps,t:[3,40,70]},{n:'Saisons en inter-comtés',irl:1,v:()=>S.countyYears,t:[6,16,21]}];
+const objT=(o,m)=>Array.isArray(o.t)?o.t:(o.t[m]||o.t.bzh);
 const JLC=[
  {l:'Crochet pour l\'effacer',tag:'Panache',a:['tec'],b:.3,win:.36,g:1,ok:['Crochet court, Julie Le Cog part à gauche, toi à droite. GOAL ! Le stade n\'en revient pas.','Tu l\'effaces d\'un crochet. Personne n\'avait fait ça depuis 2019. GOAL !'],ko:['Julie Le Cog lit ton crochet comme un livre ouvert. Ballon perdu, et un regard qui glace.','Elle ne bouge pas, tu rebondis sur elle. Légende, elle.']},
  {l:'Passe en retrait',tag:'Collectif',a:['men'],b:.66,win:.12,pts:1,ok:['Passe en retrait parfaite, ta coéquipière convertit. Julie Le Cog applaudit, beau joueuse.','Tu ne forces pas. Point de la coéquipière. Sagesse.'],ko:['Julie Le Cog intercepte la passe en retrait. Évidemment qu\'elle l\'avait vue.','Passe trop molle, contre-attaque.']}];
@@ -1167,7 +1169,7 @@ function home(){
  <button class="btn" onclick="newCareer()">Nouvelle carrière</button>${m.eq.length?`<p class="mut">Atouts équipés : ${m.eq.map(k=>PERKS.find(p=>p.k===k).e).join(' ')}</p>`:''}</div>
  <div class="card" style="border-color:#c0392b"><div class="row"><h3 style="color:#ff8a7a">Défi du jour</h3><span class="mut">${st?'⭐'.repeat(st):'Pas encore tenté aujourd\'hui'}</span></div>
  <p><span class="pill">${pv.mode==='irl'?'☘️ '+CTY(pv.team).n:'🏴 '+esc(pv.team)}</span><span class="pill">${pv.gender==='f'&&pp.nf?pp.nf:pp.n}</span><span class="pill">${ADO.find(a=>a.k===pv.ado).n}</span></p>
- <p class="mut">Objectif du jour : <b>${ob.n}</b> · ⭐ ${ob.t[0]} · ⭐⭐ ${ob.t[1]} · ⭐⭐⭐ ${ob.t[2]}</p><p class="mut">Même profil pour tout le monde, sans atouts.${best?` Ton record : ${best.sc}.`:''}</p>
+ <p class="mut">Objectif du jour : <b>${ob.n}</b> · ⭐ ${objT(ob,pv.mode)[0]} · ⭐⭐ ${objT(ob,pv.mode)[1]} · ⭐⭐⭐ ${objT(ob,pv.mode)[2]}</p><p class="mut">Même profil pour tout le monde, sans atouts.${best?` Ton record : ${best.sc}.`:''}</p>
  <button class="btn" style="background:#e05a4a;color:#fff" onclick="startDaily()">Jouer maintenant</button></div>
  <div class="card"><div class="row"><h3>🎯 Quêtes du jour</h3><button class="btn small sec" onclick="questsScreen()">Voir plus</button></div>
  ${q.list.map(id=>{const Q=QUESTS.find(x=>x.id===id);return `<div class="kv"><span>${Q.e} <b>${Q.n}</b> <span class="mut">· ${Q.d}</span></span><b>${q.done.includes(id)?'✅':'+'+RW[Q.lvl]}</b></div>`;}).join('')}</div>
@@ -1306,7 +1308,7 @@ function finish(){
   LEGEND.forEach(L=>{if(!m.ldone.includes(L.id)&&L.ok(S)){m.ldone.push(L.id);m.tokens+=L.rw;newly.push([L,L.rw]);}});
   const tk=todayKey();if(m.streak.last!==tk){const y=new Date(Date.now()-864e5);const yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');m.streak.n=m.streak.last===yk?m.streak.n+1:1;m.streak.last=tk;m.streak.best=Math.max(m.streak.best,m.streak.n);const ms={3:10,7:25,14:50}[m.streak.n];if(ms){m.tokens+=ms;newly.push([{e:'🔥',n:`Série de ${m.streak.n} jours`},ms]);}}
   BADGES.forEach(b=>{if(!m.badges.includes(b[0])&&b[4](S)){m.badges.push(b[0]);newB.push(b);}});
-  let stars=null,val=null;if(S.daily){const o=DOBJ.find(x=>x.n===S.dobj)||DOBJ[0];val=o.v();stars=o.t.filter(t=>val>=t).length;m.daily[tk]=Math.max(m.daily[tk]||0,stars);}
+  let stars=null,val=null;if(S.daily){const o=DOBJ.find(x=>x.n===S.dobj)||DOBJ[0];val=o.v();stars=objT(o,S.mode).filter(t=>val>=t).length;m.daily[tk]=Math.max(m.daily[tk]||0,stars);}
   saveMeta(m);S.metaRes={newly,newB,stars,val,tokens:m.tokens};
  }
  endTab='car';renderEnd();
@@ -2987,7 +2989,7 @@ function finish(){
   const tk=todayKey();if(m.streak.last!==tk){const y=new Date(Date.now()-864e5);const yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');m.streak.n=m.streak.last===yk?m.streak.n+1:1;m.streak.last=tk;m.streak.best=Math.max(m.streak.best,m.streak.n);const ms={3:10,7:25,14:50}[m.streak.n];if(ms){m.tokens+=ms;newly.push([{e:'🔥',n:`Série de ${m.streak.n} jours`},ms]);}}
   BADGES.forEach(b=>{if(!m.badges.includes(b[0])&&b[4](S)){m.badges.push(b[0]);newB.push(b);const r=BRW[btier(b)];m.tokens+=r;newly.push([{e:b[1],n:'Badge : '+b[2]},r]);}});
   if(S.hard&&!S.daily){const bonus=Math.round((m.tokens-t0)*0.5);if(bonus>0){m.tokens+=bonus;newly.push([{e:'🔥',n:'Bonus Mode Légende (+50 %)'},bonus]);}}
-  let stars=null,val=null;if(S.daily){const o=DOBJ.find(x=>x.n===S.dobj)||DOBJ[0];val=o.v();stars=o.t.filter(t=>val>=t).length;m.daily[tk]=Math.max(m.daily[tk]||0,stars);}
+  let stars=null,val=null;if(S.daily){const o=DOBJ.find(x=>x.n===S.dobj)||DOBJ[0];val=o.v();stars=objT(o,S.mode).filter(t=>val>=t).length;m.daily[tk]=Math.max(m.daily[tk]||0,stars);}
   saveMeta(m);S.metaRes={newly,newB,stars,val,tokens:m.tokens,gain:m.tokens-t0,near:nearMisses()};
  }
  endTab='car';renderEnd();
@@ -3721,6 +3723,7 @@ const NEWSK='dg_news';
 const CHANGELOG=[
  {v:'1.0.0-beta.2',d:'décembre 2026',items:[
   '🏆 Classements : le défi du jour, et les meilleures carrières du jour, de la semaine et du mois.',
+  '🎯 Défi du jour : paliers d\'étoiles recalés (3 étoiles, c\'est désormais un vrai exploit), adaptés au côté Bretagne ou Irlande.',
   '☁️ Connexion Google réparée sur Brave, Safari et les navigateurs qui bloquent les cookies tiers.']},
  {v:'1.0.0-beta.1',d:'décembre 2026',items:[
   '🧵 Fils rouges : sept histoires en trois épisodes qui reviennent au fil de ta carrière.',

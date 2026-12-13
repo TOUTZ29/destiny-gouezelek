@@ -23,7 +23,7 @@ function home(){
  <button class="btn" onclick="newCareer()">Nouvelle carrière</button>${m.eq.length?`<p class="mut">Atouts équipés : ${m.eq.map(k=>PERKS.find(p=>p.k===k).e).join(' ')}</p>`:''}</div>
  <div class="card" style="border-color:#c0392b"><div class="row"><h3 style="color:#ff8a7a">Défi du jour</h3><span class="mut">${st?'⭐'.repeat(st):'Pas encore tenté aujourd\'hui'}</span></div>
  <p><span class="pill">${pv.mode==='irl'?'☘️ '+CTY(pv.team).n:'🏴 '+esc(pv.team)}</span><span class="pill">${pv.gender==='f'&&pp.nf?pp.nf:pp.n}</span><span class="pill">${ADO.find(a=>a.k===pv.ado).n}</span></p>
- <p class="mut">Objectif du jour : <b>${ob.n}</b> · ⭐ ${ob.t[0]} · ⭐⭐ ${ob.t[1]} · ⭐⭐⭐ ${ob.t[2]}</p><p class="mut">Même profil pour tout le monde, sans atouts.${best?` Ton record : ${best.sc}.`:''}</p>
+ <p class="mut">Objectif du jour : <b>${ob.n}</b> · ⭐ ${objT(ob,pv.mode)[0]} · ⭐⭐ ${objT(ob,pv.mode)[1]} · ⭐⭐⭐ ${objT(ob,pv.mode)[2]}</p><p class="mut">Même profil pour tout le monde, sans atouts.${best?` Ton record : ${best.sc}.`:''}</p>
  <button class="btn" style="background:#e05a4a;color:#fff" onclick="startDaily()">Jouer maintenant</button></div>
  <div class="card"><div class="row"><h3>🎯 Quêtes du jour</h3><button class="btn small sec" onclick="questsScreen()">Voir plus</button></div>
  ${q.list.map(id=>{const Q=QUESTS.find(x=>x.id===id);return `<div class="kv"><span>${Q.e} <b>${Q.n}</b> <span class="mut">· ${Q.d}</span></span><b>${q.done.includes(id)?'✅':'+'+RW[Q.lvl]}</b></div>`;}).join('')}</div>
