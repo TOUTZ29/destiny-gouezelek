@@ -1,9 +1,11 @@
 // Publication sur Cloudflare (Worker avec fichiers statiques).
 // Le site est servi depuis la racine du dépôt ; .assetsignore écarte le code source, les tests et les outils.
+// worker.js ne s'exécute que pour /__/* (relais de la connexion Google) ; tout le reste est servi directement.
 // La rubrique "previews" permet les adresses d'aperçu pour les branches autres que main.
 {
   "name": "destiny-gouezelek",
+  "main": "worker.js",
   "compatibility_date": "2025-09-01",
-  "assets": { "directory": "." },
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/__/*"] },
   "previews": {}
 }

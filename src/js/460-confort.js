@@ -42,7 +42,7 @@ function tipShow(k){if(!tipsOn()||tipsSeen().includes(k))return;let first=true;t
  if(/Tout aléatoire/.test(H))tipShow('creation');
  else if(/Commencer la carrière/.test(H))tipShow('scout');
  else if(/Objectif fixé par le coach/.test(H))tipShow('objectif');
- else if(/Score héritage/.test(H))tipShow('fin');
+ else if(S&&S.final&&/Score héritage/.test(H))tipShow('fin');
  else if(/↪️ Suite/.test(H))tipShow('suite');
  else if(/momentPick\(/.test(H))tipShow('moment');
  else if(/choose\(/.test(H)&&/class="tg /.test(H))tipShow('choix');}catch(e){}};}
@@ -50,6 +50,9 @@ function tipShow(k){if(!tipsOn()||tipsSeen().includes(k))return;let first=true;t
 /* ---------- Quoi de neuf ---------- */
 const NEWSK='dg_news';
 const CHANGELOG=[
+ {v:'1.0.0-beta.2',d:'décembre 2026',items:[
+  '🏆 Classements : le défi du jour, et les meilleures carrières du jour, de la semaine et du mois.',
+  '☁️ Connexion Google réparée sur Brave, Safari et les navigateurs qui bloquent les cookies tiers.']},
  {v:'1.0.0-beta.1',d:'décembre 2026',items:[
   '🧵 Fils rouges : sept histoires en trois épisodes qui reviennent au fil de ta carrière.',
   '⚔️ Défie un·e ami·e sur exactement le même départ, puis comparez vos deux trajectoires.',

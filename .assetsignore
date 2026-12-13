@@ -11,3 +11,5 @@ build.py
 README.md
 CLAUDE.md
 __pycache__
+worker.js
+.wrangler

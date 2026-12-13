@@ -4,7 +4,7 @@
 'use strict';
 const CFG={
   apiKey:"AIzaSyC9cbZ0EaRjiOlSGfaN13S4nOMJhqMSr1Y",
-  authDomain:"destiny-gouezelek.firebaseapp.com",
+  authDomain:(/(^|\.)destinygouezelek\.com$/.test(location.hostname)?location.hostname:"destiny-gouezelek.firebaseapp.com"), // connexion relayée par le site (voir worker.js)
   projectId:"destiny-gouezelek",
   storageBucket:"destiny-gouezelek.firebasestorage.app",
   messagingSenderId:"312369558026",
