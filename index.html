@@ -3738,20 +3738,24 @@ function newsScreen(){const sv=S;S=null;show(`<div class="row"><h2>🆕 Quoi de 
  if(hero)hero.insertAdjacentHTML('beforebegin',html);else app.insertAdjacentHTML('afterbegin',html);}catch(e){}};}
 
 /* ---------- Signaler un bug ou donner son avis ----------
-   BUG_URL : adresse où envoyer les retours (formulaire en ligne, page de contact…). Tant qu'elle est vide,
-   le jeu prépare un rapport à copier et renvoie vers le contact des mentions légales. */
-var BUG_URL='';
-function bugReport(kind){let ctx='';try{ctx=S?`${S.mode==='irl'?'Irlande':'Bretagne'} · ${S.gender==='f'?'joueuse':'joueur'} · ${S.age} ans${S.final?' · carrière terminée':''}`:'accueil';}catch(e){}
+   Les retours partent dans un formulaire Google, qui garde l'adresse de l'auteur cachée et range tout dans un tableau.
+   BUG_FORM : adresse du formulaire (…/viewform) et identifiants « entry.… » de ses trois questions, tirés du lien prérempli.
+   Tant que l'adresse est vide, le jeu prépare un message à copier et renvoie vers le contact des mentions légales. */
+var BUG_FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSfLVkQ2T3HYaAfxmd56CBTkehkTddMQ3gTemPkJZ44i_Xon1Q/viewform',type:'entry.463181773',msg:'entry.45318846',info:'entry.470170104'};
+function bugContext(){let ctx='';try{ctx=S?`${S.mode==='irl'?'Irlande':'Bretagne'} · ${S.gender==='f'?'joueuse':'joueur'} · ${S.age} ans${S.final?' · carrière terminée':''}`:'accueil';}catch(e){}
  const scr=((document.getElementById('app')||{}).textContent||'').replace(/\s+/g,' ').trim().slice(0,160);
- return `${kind==='bug'?'🐞 Bug':'💡 Avis'} Destiny Gouezelek\n${kind==='bug'?'Ce qui s\'est passé :\n\nCe que j\'attendais :\n':'Mon avis :\n'}\n---\nVersion : ${GAME_VERSION}\nPartie : ${ctx}\nÉcran : ${scr}\nAppareil : ${navigator.userAgent}`;}
-function bugOpen(kind){const rep=bugReport(kind);
- if(BUG_URL){window.open(BUG_URL+(BUG_URL.includes('?')?'&':'?')+'rapport='+encodeURIComponent(rep.slice(0,1500)),'_blank','noopener');return;}
- const sv=S;S=null;
+ return `Version : ${GAME_VERSION}\nPartie : ${ctx}\nÉcran : ${scr}\nAppareil : ${navigator.userAgent}`;}
+function bugReport(kind){return `${kind==='bug'?'🐞 Bug':'💡 Avis'} Destiny Gouezelek\n${kind==='bug'?'Ce qui s\'est passé :\n\nCe que j\'attendais :\n':'Mon avis :\n'}\n---\n${bugContext()}`;}
+function bugFormUrl(kind){const f=BUG_FORM;if(!f.url)return '';const q=[];
+ if(f.type)q.push(f.type+'='+encodeURIComponent(kind==='bug'?'Bugs':'Avis'));
+ if(f.info)q.push(f.info+'='+encodeURIComponent(bugContext().slice(0,1500)));
+ return f.url+(f.url.includes('?')?'&':'?')+'usp=pp_url'+(q.length?'&'+q.join('&'):'');}
+function bugOpen(kind){const u=bugFormUrl(kind);if(u){window.open(u,'_blank','noopener');return;}
+ const rep=bugReport(kind);const sv=S;S=null;
  show(`<div class="row"><h2>${kind==='bug'?'🐞 Signaler un bug':'💡 Donner mon avis'}</h2><button class="btn small sec" onclick="settingsScreen()">← Retour</button></div>
  <div class="card"><p>Complète ce message, copie-le et envoie-le à l'adresse de contact indiquée dans les <a href="https://destinygouezelek.com/mentions-legales.html" target="_blank" rel="noopener" style="color:var(--acc)">mentions légales</a>. Les infos techniques en bas aident beaucoup à corriger.</p>
  <textarea id="bugtxt" style="width:100%;height:200px;box-sizing:border-box;font:13px Inter;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px">${esc(rep)}</textarea>
- <button class="btn" onclick="const t=document.getElementById('bugtxt');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>this.textContent='✅ Copié',()=>{try{document.execCommand('copy');this.textContent='✅ Copié';}catch(e){}})">📋 Copier le message</button></div>`);
- S=sv;}
+ <button class="btn" onclick="const t=document.getElementById('bugtxt');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>this.textContent='✅ Copié',()=>{try{document.execCommand('copy');this.textContent='✅ Copié';}catch(e){}})">📋 Copier le message</button></div>`);S=sv;}
 
 /* ---------- Réglages : accessibilité, astuces, nouveautés, contact ---------- */
 {const _st=settingsScreen;settingsScreen=function(){_st.apply(this,arguments);const u=uiGet();const c=document.querySelector('#app .card');if(!c)return;
@@ -3760,7 +3764,7 @@ function bugOpen(kind){const rep=bugReport(kind);
  c.insertAdjacentHTML('afterend',`<div class="card"><h3>👁️ Confort de lecture</h3><p class="mut" style="margin:0">Taille du texte</p><div class="seg">${zb(1,'A')}${zb(1.15,'A+')}${zb(1.3,'A++')}</div>
   ${tg('hc','Contraste renforcé','Textes secondaires plus lumineux',u.hc)}${tg('calm','Animations réduites','Moins de mouvements à l\'écran',u.calm)}${tg('tips','Astuces','Bulles d\'aide pendant la première carrière',u.tips!==0)}
   <button class="btn small sec" onclick="try{localStorage.removeItem('${TIPK}')}catch(e){};this.textContent='✅ Les astuces reviendront'">Revoir les astuces</button></div>
-  <div class="card"><h3>💬 Un souci, une idée ?</h3><p class="mut">Le message est prérempli avec les infos utiles (version, écran, appareil).</p>
+  <div class="card"><h3>💬 Un souci, une idée ?</h3><p class="mut">Les infos utiles (version, écran, appareil) sont jointes automatiquement.</p>
   <div class="grid2"><button class="btn sec" onclick="bugOpen('bug')">🐞 Signaler un bug</button><button class="btn sec" onclick="bugOpen('avis')">💡 Donner mon avis</button></div>
   <button class="btn small sec" onclick="newsScreen()">🆕 Quoi de neuf</button></div>`);};}
 
